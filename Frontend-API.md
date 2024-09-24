@@ -4,6 +4,7 @@
 | -------- | ------- | -------|
 | website_title | string | The title of the website. |
 | title | string | The title of this page. |
+| crumb_path | dictionary | List of parents for this page. For articles, this includes the parent article. |
 | page | dictionary | The current page |
 | page.id | string | The ID of the current page |
 | page.title | string | The title of this page |
@@ -14,4 +15,4 @@
 | page.url | string | The URL of the current page |
 | page.keywords | array(string) | List of keywords that are filled in for this page. To be put in the `<meta name="keywords"/>` property.|  
 | page.children | array(page) | List of subpages |
-| crumb_path | dictionary | List of parents for this page. For articles, this includes the parent article. |
+| article 
