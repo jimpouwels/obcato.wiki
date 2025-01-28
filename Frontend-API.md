@@ -5,6 +5,10 @@
 | website_title | string | The title of the website. |
 | title | string | The title of this page. |
 | crumb_path | dictionary | List of parents for this page. For articles, this includes the parent article. |
+| sitewide_pages | array(sitewide_page) | The pages that have been configured as sitewide pages |
+| -> sitewide_page.id | int | The ID of the sitewide page |
+| -> sitewide_page.title | string | The title of the sitewide page |
+| -> sitewide_page.url | string | The URL of the sitewide page |
 | page | dictionary | The current page |
 | page.id | string | The ID of the current page |
 | page.title | string | The title of this page |
@@ -15,4 +19,4 @@
 | page.url | string | The URL of the current page |
 | page.keywords | array(string) | List of keywords that are filled in for this page. To be put in the `<meta name="keywords"/>` property.|  
 | page.children | array(page) | List of subpages |
-| article 
+| article | | |
