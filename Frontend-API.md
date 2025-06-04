@@ -2,6 +2,8 @@
 | Key      | Type | Description | IsGlobal |
 | -------- | ------- | -------| -------|
 | page | Page | The current page | yes |
+| article | Artilce | The current article | yes |
+| website_title | string | The title of the website | yes |
 
 # Page
 
