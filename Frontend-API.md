@@ -1,3 +1,8 @@
+# Website
+| Key      | Type | Description | IsGlobal |
+| -------- | ------- | -------| -------|
+| page | Page | The current page | yes |
+
 # Page
 
 | Key      | Type | Description | IsGlobal |
@@ -19,4 +24,3 @@
 | -> page.url | string | The URL of the current page | |
 | -> page.keywords | array(string) | List of keywords that are filled in for this page. To be put in the `<meta name="keywords"/>` property.| |  
 | page.children | array(dict(page)) | List of subpages | |
-| article | | |yes|
