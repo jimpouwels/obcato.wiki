@@ -18,5 +18,5 @@
 | -> page.description | string | The page description, or the article description when an article is rendered | |
 | -> page.url | string | The URL of the current page | |
 | -> page.keywords | array(string) | List of keywords that are filled in for this page. To be put in the `<meta name="keywords"/>` property.| |  
-| page.children | array(page) | List of subpages | |
+| page.children | array(dict(page)) | List of subpages | |
 | article | | |yes|
