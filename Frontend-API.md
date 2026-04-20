@@ -71,12 +71,23 @@ Each item in `images`:
 | link.close_tag| string | Closing </a> tag if linked   |
 
 ### ArticleVisual (article scope)
-| Key            | Type   | Description                        |
-|----------------|--------|------------------------------------|
-| article.title          | string | The title of the article           |
-| article.description    | string | The meta/SEO description           |
-| article.seo_title      | string | The SEO title (was h1)             |
-| article.url            | string | The URL of the article             |
+| Key                | Type   | Description                        |
+|--------------------|--------|------------------------------------|
+| article.title      | string | The title of the article           |
+| article.description| string | The meta/SEO description           |
+| article.seo_title  | string | The SEO title (was h1)             |
+| article.url        | string | The URL of the article             |
+| article.parent_article | object | The parent article (see below)    |
+
+If present, `article.parent_article`:
+| Key           | Type   | Description                        |
+|---------------|--------|------------------------------------|
+| id            | string | The ID of the parent article       |
+| title         | string | The title of the parent article    |
+| seo_title     | string | The SEO title of the parent        |
+| description   | string | The meta/SEO description           |
+| url           | string | The URL of the parent article      |
+| ...           | mixed  | Metadata fields (see code)         |
 
 ### FormFrontendVisual (form scope)
 | Key           | Type   | Description                  |
