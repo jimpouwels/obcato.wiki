@@ -6,7 +6,7 @@
 |-----------------------|--------|------------------------------------|
 | page.title            | string | The title of the page              |
 | page.description      | string | The meta/SEO description           |
-| page.seo_title        | string | The SEO title.                     |
+| page.seo_title        | string | The SEO title (was h1)             |
 | page.url              | string | The URL of the page                |
 | page.is_homepage      | bool   | True if this is the homepage       |
 | page.navigation_title | string | The navigation title               |
@@ -104,7 +104,7 @@ Each item in `images`:
 |--------------------|--------|------------------------------------|
 | article.title      | string | The title of the article           |
 | article.description| string | The meta/SEO description           |
-| article.seo_title  | string | The SEO title (was h1)             |
+| article.seo_title  | string | The SEO title.                     |
 | article.url        | string | The URL of the article             |
 | article.parent_article | object | The parent article (see below)    |
 
@@ -128,7 +128,6 @@ If present, `article.parent_article`:
 | is_submitted  | bool   | True if form was submitted   |
 | has_captcha_error | bool | Captcha error present      |
 
-### FormItemVisual/FormFieldVisual (webform_textfield/webform_textarea/webform_dropdown/webform_button scope)
 | Key           | Type   | Description                  |
 |---------------|--------|------------------------------|
 | label         | string | Field label                  |
@@ -138,3 +137,15 @@ If present, `article.parent_article`:
 | mandatory     | bool   | Field is mandatory           |
 | form_item_html| string | Rendered item HTML           |
 | form_field_html| string| Rendered field HTML          |
+
+
+## Creating Template Variants
+
+You can create variants of your templates by adding a variable `$var.some_variable`. All `{assign}` statements that use a var with prefix `$var.` will be processed as parameterizable template variables that can be configured in the CMS.
+
+```smarty
+{assign var=someClass value=$var.some_class}
+	<div class="{$someClass}">Special variant!</div>
+{/if}
+```
+
