@@ -1,7 +1,3 @@
-
-
-
-
 ## Template Variable Reference
 
 
@@ -34,11 +30,11 @@ Each item in `page.children`:
 
 
 #### TextElementFrontendVisual (text_element scope)
-| Key                | Type   | Description                |
-|--------------------|--------|----------------------------|
-| element.title      | string | The element's title        |
-| element.text       | string | The element's text (HTML)  |
-| element.text_wysiwyg | string | Raw WYSIWYG content      |
+| Key           | Type   | Description                |
+|---------------|--------|----------------------------|
+| title         | string | The element's title        |
+| text          | string | The element's text (HTML)  |
+| text_wysiwyg  | string | Raw WYSIWYG content        |
 
 #### PhotoAlbumElementFrontendVisual (photo_album_element scope)
 | Key    | Type   | Description                |
@@ -61,18 +57,18 @@ Each item in `images`:
 #### ImageElementFrontendVisual (image_element scope)
 | Key           | Type   | Description                  |
 |---------------|--------|------------------------------|
-| element.title         | string | The element's title          |
-| element.img_title     | string | Image title                  |
-| element.img_alt_text  | string | Image alt text               |
-| element.img_location  | string | Image file location          |
-| element.align         | string | Alignment (left/center/right)|
-| element.width         | int    | Image width                  |
-| element.height        | int    | Image height                 |
-| element.image_url     | string | Full image URL               |
-| element.image_url_mobile | string | Mobile image URL           |
-| element.extension     | string | File extension               |
-| element.link.open_tag | string | Opening <a> tag if linked    |
-| element.link.close_tag| string | Closing </a> tag if linked   |
+| title         | string | The element's title          |
+| img_title     | string | Image title                  |
+| img_alt_text  | string | Image alt text               |
+| img_location  | string | Image file location          |
+| align         | string | Alignment (left/center/right)|
+| width         | int    | Image width                  |
+| height        | int    | Image height                 |
+| image_url     | string | Full image URL               |
+| image_url_mobile | string | Mobile image URL           |
+| extension     | string | File extension               |
+| link.open_tag | string | Opening <a> tag if linked    |
+| link.close_tag| string | Closing </a> tag if linked   |
 
 ### ArticleVisual (article scope)
 | Key            | Type   | Description                        |
