@@ -9,23 +9,54 @@
 
 The page template is the highest-level template. All variables are accessed via their parent object, e.g. `page.title`, `page.children`, `article.title`, etc. There is no separate website template.
 
+
 ### PageVisual (page scope)
-| Key              | Type   | Description                        |
-|------------------|--------|------------------------------------|
+| Key                   | Type   | Description                        |
+|-----------------------|--------|------------------------------------|
 | page.title            | string | The title of the page              |
 | page.description      | string | The meta/SEO description           |
 | page.seoTitle         | string | The SEO title (was h1)             |
 | page.url              | string | The URL of the page                |
 | page.is_homepage      | bool   | True if this is the homepage       |
 | page.navigation_title | string | The navigation title               |
-| page.children         | array  | List of child pages                |
+| page.children         | array  | List of child pages (see below)    |
+
+Each item in `page.children`:
+| Key                   | Type   | Description                        |
+|-----------------------|--------|------------------------------------|
+| id                    | string | The ID of the child page           |
+| title                 | string | The title of the child page        |
+| url                   | string | The URL of the child page          |
+| navigation_title      | string | The navigation title               |
+| is_current_page       | bool   | True if this is the current page   |
+| is_homepage           | bool   | True if this is the homepage       |
+
+
 
 #### TextElementFrontendVisual (text_element scope)
-| Key          | Type   | Description                |
-|--------------|--------|----------------------------|
-| element.title        | string | The element's title        |
-| element.text         | string | The element's text (HTML)  |
-| element.text_wysiwyg | string | Raw WYSIWYG content        |
+| Key                | Type   | Description                |
+|--------------------|--------|----------------------------|
+| element.title      | string | The element's title        |
+| element.text       | string | The element's text (HTML)  |
+| element.text_wysiwyg | string | Raw WYSIWYG content      |
+
+#### PhotoAlbumElementFrontendVisual (photo_album_element scope)
+| Key    | Type   | Description                |
+|--------|--------|----------------------------|
+| title  | string | The album's title          |
+| images | array  | List of images (see below) |
+
+Each item in `images`:
+| Key         | Type   | Description                  |
+|-------------|--------|------------------------------|
+| id          | int    | Image ID                     |
+| title       | string | Image title                  |
+| alt_text    | string | Image alt text               |
+| location    | string | Image file location          |
+| url         | string | Full image URL               |
+| url_mobile  | string | Mobile image URL             |
+| width       | int    | Image width                  |
+| height      | int    | Image height                 |
 
 #### ImageElementFrontendVisual (image_element scope)
 | Key           | Type   | Description                  |
