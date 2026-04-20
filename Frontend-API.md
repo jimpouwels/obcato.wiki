@@ -22,14 +22,14 @@ Each item in `page.children`:
 | is_current_page       | bool   | True if this is the current page   |
 | is_homepage           | bool   | True if this is the homepage       |
 
-#### TextElementFrontendVisual (text_element scope)
+### TextElementFrontendVisual (text_element scope)
 | Key           | Type   | Description                |
 |---------------|--------|----------------------------|
 | title         | string | The element's title        |
 | text          | string | The element's text (HTML)  |
 | text_wysiwyg  | string | Raw WYSIWYG content        |
 
-#### ListElementFrontendVisual (list_element scope)
+### ListElementFrontendVisual (list_element scope)
 | Key    | Type   | Description                |
 |--------|--------|----------------------------|
 | title  | string | The list's title           |
@@ -40,7 +40,7 @@ Each item in `items`:
 |--------|----------------------------|
 | string | The text of the list item  |
 
-#### IFrameElementFrontendVisual (iframe_element scope)
+### IFrameElementFrontendVisual (iframe_element scope)
 | Key    | Type   | Description                |
 |--------|--------|----------------------------|
 | title  | string | The iframe's title         |
@@ -48,12 +48,12 @@ Each item in `items`:
 | height | int    | The iframe height          |
 | width  | int    | The iframe width           |
 
-#### SeparatorElementFrontendVisual (separator_element scope)
+### SeparatorElementFrontendVisual (separator_element scope)
 | Key    | Type   | Description                |
 |--------|--------|----------------------------|
 | title  | string | The separator's title      |
 
-#### TableOfContentsElementFrontendVisual (table_of_contents_element scope)
+### TableOfContentsElementFrontendVisual (table_of_contents_element scope)
 | Key    | Type   | Description                |
 |--------|--------|----------------------------|
 | title  | string | The TOC's title            |
@@ -65,7 +65,7 @@ Each item in `items`:
 | title    | string | The item's title           |
 | reference| string | The anchor reference       |
 
-#### PhotoAlbumElementFrontendVisual (photo_album_element scope)
+### PhotoAlbumElementFrontendVisual (photo_album_element scope)
 | Key    | Type   | Description                |
 |--------|--------|----------------------------|
 | title  | string | The album's title          |
@@ -83,7 +83,7 @@ Each item in `images`:
 | width       | int    | Image width                  |
 | height      | int    | Image height                 |
 
-#### ImageElementFrontendVisual (image_element scope)
+### ImageElementFrontendVisual (image_element scope)
 | Key           | Type   | Description                  |
 |---------------|--------|------------------------------|
 | title         | string | The element's title          |
@@ -128,7 +128,7 @@ If present, `article.parent_article`:
 | is_submitted  | bool   | True if form was submitted   |
 | has_captcha_error | bool | Captcha error present      |
 
-#### FormItemVisual/FormFieldVisual (webform_textfield/webform_textarea/webform_dropdown/webform_button scope)
+### FormItemVisual/FormFieldVisual (webform_textfield/webform_textarea/webform_dropdown/webform_button scope)
 | Key           | Type   | Description                  |
 |---------------|--------|------------------------------|
 | label         | string | Field label                  |
