@@ -22,14 +22,14 @@
 | navigation_title | string | The navigation title               |
 | children         | array  | List of child pages                |
 
-#### TextElementFrontendVisual (element scope)
+#### TextElementFrontendVisual (text_element scope)
 | Key          | Type   | Description                |
 |--------------|--------|----------------------------|
 | title        | string | The element's title        |
 | text         | string | The element's text (HTML)  |
 | text_wysiwyg | string | Raw WYSIWYG content        |
 
-#### ImageElementFrontendVisual (element scope)
+#### ImageElementFrontendVisual (image_element scope)
 | Key           | Type   | Description                  |
 |---------------|--------|------------------------------|
 | title         | string | The element's title          |
@@ -63,7 +63,7 @@
 | is_submitted  | bool   | True if form was submitted   |
 | has_captcha_error | bool | Captcha error present      |
 
-#### FormItemVisual/FormFieldVisual (form field scope)
+#### FormItemVisual/FormFieldVisual (webform_textfield/webform_textarea/webform_dropdown/webform_button scope)
 | Key           | Type   | Description                  |
 |---------------|--------|------------------------------|
 | label         | string | Field label                  |
