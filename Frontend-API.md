@@ -1,11 +1,6 @@
 ## Template Variable Reference
 
 
-## Note
-
-The page template is the highest-level template. All variables are accessed via their parent object, e.g. `page.title`, `page.children`, `article.title`, etc. There is no separate website template.
-
-
 ### PageVisual (page scope)
 | Key                   | Type   | Description                        |
 |-----------------------|--------|------------------------------------|
@@ -27,14 +22,48 @@ Each item in `page.children`:
 | is_current_page       | bool   | True if this is the current page   |
 | is_homepage           | bool   | True if this is the homepage       |
 
-
-
 #### TextElementFrontendVisual (text_element scope)
 | Key           | Type   | Description                |
 |---------------|--------|----------------------------|
 | title         | string | The element's title        |
 | text          | string | The element's text (HTML)  |
 | text_wysiwyg  | string | Raw WYSIWYG content        |
+
+#### ListElementFrontendVisual (list_element scope)
+| Key    | Type   | Description                |
+|--------|--------|----------------------------|
+| title  | string | The list's title           |
+| items  | array  | List of items (see below)  |
+
+Each item in `items`:
+| Type   | Description                |
+|--------|----------------------------|
+| string | The text of the list item  |
+
+#### IFrameElementFrontendVisual (iframe_element scope)
+| Key    | Type   | Description                |
+|--------|--------|----------------------------|
+| title  | string | The iframe's title         |
+| url    | string | The iframe URL             |
+| height | int    | The iframe height          |
+| width  | int    | The iframe width           |
+
+#### SeparatorElementFrontendVisual (separator_element scope)
+| Key    | Type   | Description                |
+|--------|--------|----------------------------|
+| title  | string | The separator's title      |
+
+#### TableOfContentsElementFrontendVisual (table_of_contents_element scope)
+| Key    | Type   | Description                |
+|--------|--------|----------------------------|
+| title  | string | The TOC's title            |
+| items  | array  | List of TOC items (see below) |
+
+Each item in `items`:
+| Key      | Type   | Description                |
+|----------|--------|----------------------------|
+| title    | string | The item's title           |
+| reference| string | The anchor reference       |
 
 #### PhotoAlbumElementFrontendVisual (photo_album_element scope)
 | Key    | Type   | Description                |
@@ -92,22 +121,20 @@ If present, `article.parent_article`:
 ### FormFrontendVisual (form scope)
 | Key           | Type   | Description                  |
 |---------------|--------|------------------------------|
-| form.webform_id    | int    | The webform's ID             |
-| form.captcha_key   | string | Captcha key (if enabled)     |
-| form.title         | string | Webform title                |
-| form.form_html     | string | Rendered form HTML           |
-| form.is_submitted  | bool   | True if form was submitted   |
-| form.has_captcha_error | bool | Captcha error present      |
+| webform_id    | int    | The webform's ID             |
+| captcha_key   | string | Captcha key (if enabled)     |
+| title         | string | Webform title                |
+| form_html     | string | Rendered form HTML           |
+| is_submitted  | bool   | True if form was submitted   |
+| has_captcha_error | bool | Captcha error present      |
 
 #### FormItemVisual/FormFieldVisual (webform_textfield/webform_textarea/webform_dropdown/webform_button scope)
 | Key           | Type   | Description                  |
 |---------------|--------|------------------------------|
-| field.label         | string | Field label                  |
-| field.name          | string | Field name                   |
-| field.value         | mixed  | Field value                  |
-| field.has_error     | bool   | Field has error              |
-| field.mandatory     | bool   | Field is mandatory           |
-| field.form_item_html| string | Rendered item HTML           |
-| field.form_field_html| string| Rendered field HTML          |
-
-
+| label         | string | Field label                  |
+| name          | string | Field name                   |
+| value         | mixed  | Field value                  |
+| has_error     | bool   | Field has error              |
+| mandatory     | bool   | Field is mandatory           |
+| form_item_html| string | Rendered item HTML           |
+| form_field_html| string| Rendered field HTML          |
