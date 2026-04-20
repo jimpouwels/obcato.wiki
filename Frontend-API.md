@@ -11,7 +11,7 @@ The page template is the highest-level template. All variables are accessed via 
 |-----------------------|--------|------------------------------------|
 | page.title            | string | The title of the page              |
 | page.description      | string | The meta/SEO description           |
-| page.seoTitle         | string | The SEO title (was h1)             |
+| page.seo_title        | string | The SEO title (was h1)             |
 | page.url              | string | The URL of the page                |
 | page.is_homepage      | bool   | True if this is the homepage       |
 | page.navigation_title | string | The navigation title               |
@@ -75,7 +75,7 @@ Each item in `images`:
 |----------------|--------|------------------------------------|
 | article.title          | string | The title of the article           |
 | article.description    | string | The meta/SEO description           |
-| article.seoTitle       | string | The SEO title (was h1)             |
+| article.seo_title      | string | The SEO title (was h1)             |
 | article.url            | string | The URL of the article             |
 
 ### FormFrontendVisual (form scope)
