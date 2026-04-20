@@ -1,58 +1,6 @@
 
-# Frontend Visuals API & Template Manual
 
-This document serves as a comprehensive guide and template for developing frontend visuals in the Obcato CMS. It covers:
-- The base class API and conventions
-- Data assignment and template exposure
-- Visual and element structure
-- Template variable conventions
-- Best practices and examples
-
----
-
-## 1. Visual Class Structure
-
-All frontend visuals extend from `FrontendVisual` or `ElementFrontendVisual` (for element visuals). The main responsibilities are:
-- Assigning data to templates (via `$this->assign()` or `$data[...]`)
-- Defining the template file (via `getTemplateFilename()`)
-- Loading and preparing data (via `loadVisual()` or `loadElement()`)
-
-### Example: PageVisual
-```php
-class PageVisual extends FrontendVisual {
-	public function getTemplateFilename(): string { ... }
-	public function loadVisual(?array &$data): void {
-		$this->assign('title', $this->page->getTitle());
-		// ...
-	}
-}
-```
-
-### Example: TextElementFrontendVisual
-```php
-class TextElementFrontendVisual extends ElementFrontendVisual {
-	public function loadElement(array &$data): void {
-		$data['title'] = $this->toHtml($this->getElement()->getTitle());
-		$data['text'] = $this->toHtml($this->getElement()->getText());
-	}
-}
-```
-
----
-
-## 2. Data Assignment & Template Exposure
-
-### Methods
-- `$this->assign($key, $value)`: Assigns a variable to the template scope.
-- `$this->assignGlobal($key, $value)`: Assigns a variable globally (available in all templates).
-- `$data[$key] = $value`: Used in element visuals for direct assignment.
-
-### Template Variables
-Variables assigned via `assign`/`assignGlobal` or `$data[...]` are available in the corresponding Smarty-like template as `{$key}`.
-
----
-
-## 3. Template Variable Reference
+## Template Variable Reference
 
 ### WebsiteVisual
 | Key            | Type   | Description                        |
