@@ -1,46 +1,35 @@
 
 
+
+
 ## Template Variable Reference
 
-### WebsiteVisual
+### WebsiteVisual (global scope)
 | Key            | Type   | Description                        |
 |----------------|--------|------------------------------------|
 | website_title  | string | The title of the website           |
 | page           | Page   | The current page object            |
 | article        | Article| The current article (if any)       |
 
-### PageVisual
-| Key            | Type   | Description                        |
-|----------------|--------|------------------------------------|
-| title          | string | The title of the page              |
-| description    | string | The meta/SEO description           |
-| seoTitle       | string | The SEO title (was h1)             |
-| url            | string | The URL of the page                |
-| is_homepage    | bool   | True if this is the homepage       |
-| navigation_title| string| The navigation title               |
-| children       | array  | List of child pages                |
+### PageVisual (page scope)
+| Key              | Type   | Description                        |
+|------------------|--------|------------------------------------|
+| title            | string | The title of the page              |
+| description      | string | The meta/SEO description           |
+| seoTitle         | string | The SEO title (was h1)             |
+| url              | string | The URL of the page                |
+| is_homepage      | bool   | True if this is the homepage       |
+| navigation_title | string | The navigation title               |
+| children         | array  | List of child pages                |
 
-### ArticleVisual
-| Key            | Type   | Description                        |
-|----------------|--------|------------------------------------|
-| title          | string | The title of the article           |
-| description    | string | The meta/SEO description           |
-| seoTitle       | string | The SEO title (was h1)             |
-| url            | string | The URL of the article             |
-
----
-
-
-## Element Visuals Variable Reference
-
-### TextElementFrontendVisual
+#### TextElementFrontendVisual (element scope)
 | Key          | Type   | Description                |
 |--------------|--------|----------------------------|
 | title        | string | The element's title        |
 | text         | string | The element's text (HTML)  |
 | text_wysiwyg | string | Raw WYSIWYG content        |
 
-### ImageElementFrontendVisual
+#### ImageElementFrontendVisual (element scope)
 | Key           | Type   | Description                  |
 |---------------|--------|------------------------------|
 | title         | string | The element's title          |
@@ -56,13 +45,15 @@
 | link.open_tag | string | Opening <a> tag if linked    |
 | link.close_tag| string | Closing </a> tag if linked   |
 
----
+### ArticleVisual (article scope)
+| Key            | Type   | Description                        |
+|----------------|--------|------------------------------------|
+| title          | string | The title of the article           |
+| description    | string | The meta/SEO description           |
+| seoTitle       | string | The SEO title (was h1)             |
+| url            | string | The URL of the article             |
 
-## 5. Form Visuals
-
-Form visuals (e.g., `FormFrontendVisual`, `FormItemVisual`, `FormFieldVisual`) expose form and field data to templates.
-
-### Example: FormFrontendVisual
+### FormFrontendVisual (form scope)
 | Key           | Type   | Description                  |
 |---------------|--------|------------------------------|
 | webform_id    | int    | The webform's ID             |
@@ -72,7 +63,7 @@ Form visuals (e.g., `FormFrontendVisual`, `FormItemVisual`, `FormFieldVisual`) e
 | is_submitted  | bool   | True if form was submitted   |
 | has_captcha_error | bool | Captcha error present      |
 
-### Example: FormItemVisual/FormFieldVisual
+#### FormItemVisual/FormFieldVisual (form field scope)
 | Key           | Type   | Description                  |
 |---------------|--------|------------------------------|
 | label         | string | Field label                  |
@@ -82,21 +73,5 @@ Form visuals (e.g., `FormFrontendVisual`, `FormItemVisual`, `FormFieldVisual`) e
 | mandatory     | bool   | Field is mandatory           |
 | form_item_html| string | Rendered item HTML           |
 | form_field_html| string| Rendered field HTML          |
-
----
-
-
-## 7. Template Example
-
-```smarty
-{* Example: page.tpl *}
-<h1>{$seoTitle|escape}</h1>
-<div>{$description|escape}</div>
-{foreach $children as $child}
-  <a href="{$child.url}">{$child.title}</a>
-{/foreach}
-```
-
----
 
 
